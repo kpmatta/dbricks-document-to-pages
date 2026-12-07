@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and credential files
+.env
+.env.*
+!.env.example
+
+# uv
+.python-version
+
+# Build and distribution artifacts
+build/
+dist/
+*.egg-info/
+
+# macOS
+.DS_Store

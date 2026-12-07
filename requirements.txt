@@ -1,0 +1,6 @@
+databricks-sdk>=0.40
+flask>=3.0
+gunicorn>=23.0
+pypdf>=5.0
+python-dotenv>=1.0
+requests>=2.31

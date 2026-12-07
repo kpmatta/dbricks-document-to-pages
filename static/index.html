@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>dbricks-document-to-pages</title>
+  <!-- KaTeX renders LaTeX formulas in page previews (falls back to raw LaTeX if unavailable) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div class="shell header-row">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+        </span>
+        <div>
+          <h1>dbricks-document-to-pages</h1>
+        </div>
+      </div>
+    </div>
+    <div class="shell"><div id="banner" class="banner hidden"></div></div>
+  </header>
+
+  <main>
+    <div class="setup-tiles">
+      <section class="tile" id="setup-column">
+          <div class="tile-sec">
+            <div class="section-heading">
+              <h2>Source</h2>
+            </div>
+            <div class="field">
+              <label for="volume-select">Volume</label>
+              <div class="control">
+                <select id="volume-select" disabled><option value="">Loading volumes…</option></select>
+                <button id="refresh-volumes" class="icon-btn" title="Reload volume list" aria-label="Reload volume list">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <section id="step-files" class="source-files">
+              <p id="browser-empty" class="muted">Select a volume.</p>
+              <div id="browser" class="browser hidden">
+                <div class="crumbs" id="crumbs"></div>
+                <div id="entries" class="entries hidden"></div>
+              </div>
+              <div class="field pdf-field">
+                <label for="document-select">Document</label>
+                <div class="control">
+                  <select id="document-select" disabled><option value="">Select a volume first</option></select>
+                </div>
+              </div>
+            </section>
+
+            <div id="picked" class="picked">
+              <p id="page-count" class="hint" role="status" aria-live="polite"></p>
+              <div class="field page-range-field">
+                <label for="page-range">PDF pages to convert</label>
+                <input id="page-range" type="text" placeholder="All pages or 1-10" autocomplete="off" disabled>
+              </div>
+            </div>
+          </div>
+      </section>
+
+      <div id="column-resizer" class="column-resizer" role="separator" tabindex="0"
+           aria-label="Resize source and destination columns" aria-controls="setup-column"
+           aria-orientation="vertical" aria-valuemin="28" aria-valuemax="65" aria-valuenow="50"
+           aria-valuetext="50% width" title="Drag or use arrow keys to resize"></div>
+
+      <section class="tile">
+          <div class="tile-sec">
+            <div class="section-heading">
+              <h2>Destination</h2>
+            </div>
+            <div class="field">
+              <label for="domain-select">Discover domain</label>
+              <div class="control">
+                <select id="domain-select" disabled><option value="">Loading domains…</option></select>
+              </div>
+            </div>
+            <div class="field page-name-field">
+              <label for="page-name">Page name</label>
+              <input id="page-name" type="text" maxlength="200" placeholder="Select a document first" autocomplete="off" disabled>
+            </div>
+          </div>
+
+          <div class="tile-sec destination-options">
+            <div class="publish-option">
+              <label for="publish" class="option-title">Publish on create</label>
+              <label class="switch">
+                <input type="checkbox" id="publish" aria-label="Publish on create" />
+                <span class="track"><span class="thumb"></span></span>
+              </label>
+            </div>
+            <div class="publish-option overwrite-option">
+              <label for="overwrite" class="option-title">Overwrite matching page</label>
+              <label class="switch">
+                <input type="checkbox" id="overwrite" aria-label="Overwrite matching page" />
+                <span class="track"><span class="thumb"></span></span>
+              </label>
+            </div>
+            <div class="conversion-actions">
+              <button id="convert-btn" disabled>Create Page <span aria-hidden="true">→</span></button>
+              <button id="cancel-btn" type="button" disabled>Cancel</button>
+            </div>
+          </div>
+      </section>
+
+      <section class="card" id="step-convert">
+        <div class="section-heading review-heading">
+          <h2>Activity &amp; review</h2>
+        </div>
+        <div id="progress" class="progress hidden">
+          <div class="bar"><div id="progress-fill"></div></div>
+          <ul id="progress-log"></ul>
+        </div>
+        <div id="results" class="results hidden">
+          <h3>Pages</h3>
+          <div id="results-list"></div>
+        </div>
+        <div class="review-empty">
+          <span class="review-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>
+          </span>
+          <strong>No activity yet</strong>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
