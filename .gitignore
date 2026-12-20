@@ -24,3 +24,6 @@ dist/
 
 # macOS
 .DS_Store
+
+# Databricks CLI local sync state
+.databricks/
